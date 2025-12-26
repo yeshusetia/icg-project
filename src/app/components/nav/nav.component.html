@@ -1,0 +1,52 @@
+<header class="ki-header">
+  <div class="ki-header__inner">
+    <div class="ki-logo">
+      <img
+        class="ki-logo__image"
+        src="images/logo/ICG.png"
+        alt="ICG logo"
+      />
+    </div>
+
+    <!-- Desktop nav -->
+    <nav class="ki-nav ki-nav--desktop">
+      <ng-container *ngFor="let item of navItems">
+        <a
+          *ngIf="item.applicable"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+        >
+          {{ item.label }}
+        </a>
+      </ng-container>
+    </nav>
+
+    <!-- Mobile hamburger button -->
+    <button
+      class="ki-nav-toggle"
+      type="button"
+      (click)="toggleMobileMenu()"
+      aria-label="Toggle navigation"
+    >
+      <span class="ki-nav-toggle__bar"></span>
+      <span class="ki-nav-toggle__bar"></span>
+      <span class="ki-nav-toggle__bar"></span>
+    </button>
+  </div>
+
+  <!-- Mobile nav menu -->
+  <nav class="ki-nav ki-nav--mobile" style="padding-bottom: 24px;" [class.open]="isMobileMenuOpen">
+    <ng-container *ngFor="let item of navItems">
+      <a
+        *ngIf="item.applicable"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        (click)="isMobileMenuOpen = false"
+      >
+        {{ item.label }}
+      </a>
+    </ng-container>
+  </nav>
+</header>

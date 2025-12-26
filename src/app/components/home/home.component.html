@@ -1,0 +1,43 @@
+<section class="icg-hero">
+  <div class="banner-inner">
+    <div class="banner-img">
+      <img
+        decoding="async"
+        src="images/home/home.jpg"
+        alt="Investors Club Global hero"
+      />
+    </div>
+
+    <div class="banner-title text-center">
+      <span>
+        A Better Outcome
+        <br />
+        at Investors Club Global
+      </span>
+    </div>
+
+    <div class="line">
+      <div class="line-inner"></div>
+    </div>
+  </div>
+</section>
+
+<section class="icg-cards" *ngIf="cards?.length">
+  <div
+    class="icg-card-row"
+    #cardRow
+    *ngFor="let card of cards; let i = index"
+    [ngClass]="card.imageSide === 'left' ? 'image-left' : 'image-right'"
+  >
+    <div class="icg-card-image">
+      <img [src]="card.imageUrl" [alt]="card.title" />
+    </div>
+
+    <div class="icg-card-content">
+      <h2>{{ card.title }}</h2>
+      <p>
+        {{ card.details }}
+      </p>
+    </div>
+  </div>
+</section>

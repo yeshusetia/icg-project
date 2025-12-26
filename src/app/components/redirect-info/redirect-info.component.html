@@ -1,0 +1,63 @@
+
+<footer class="icg-footer">
+  <!-- Logos row -->
+  <div class="icg-footer__logos">
+    <div class="icg-footer__logo-item icg-footer__logo-item--small">
+      <img src="images/logo/ICG.png" alt="Investors Club Global award left" />
+    </div>
+  </div>
+
+  <!-- Navigation row -->
+  <nav class="icg-footer__nav">
+    <ng-container *ngFor="let item of navItems">
+      <a
+        *ngIf="item.applicable"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+      >
+        {{ item.label }}
+      </a>
+    </ng-container>
+  </nav>
+
+  <!-- Contact info row -->
+  <div class="icg-footer__contact">
+    <div
+      class="icg-footer__contact-item"
+      *ngFor="let contact of contactItems"
+      (click)="onContactClick(contact)"
+    >
+      <img
+        class="icg-footer__contact-icon"
+        [src]="contact.icon"
+        [alt]="contact.alt"
+      />
+      <span>{{ contact.text }}</span>
+    </div>
+  </div>
+
+  <!-- Social icons row -->
+  <div class="icg-footer__social">
+    <a
+      *ngFor="let social of socialLinks"
+      class="icg-footer__social-btn"
+      [href]="social.link"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.aria-label]="social.ariaLabel"
+    >
+      <img
+        class="icg-footer__social-icon"
+        [src]="social.iconPath"
+        [alt]="social.ariaLabel"
+      />
+    </a>
+  </div>
+
+  <!-- Footer background image -->
+  <div class="icg-footer__bg">
+    <img src="images/footer/footer_back.svg" alt="Investors Club Global footer background" />
+  </div>
+</footer>
+

@@ -1,0 +1,18 @@
+.layout {
+  /* 10% margin on left and right for the whole layout */
+  max-width: 100%;
+  margin: 0 5%;
+}
+
+/* Make the whole header (logo + nav + portal button) sticky */
+.ki-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+}
+
+/* Optional: add some spacing below the header */
+.ki-main {
+//   padding-top: 16px;
+}

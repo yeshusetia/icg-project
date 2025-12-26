@@ -1,0 +1,48 @@
+
+<div class="main-portfolio ">
+<div>
+    <span>Our Portfolio</span>
+</div>
+
+<section class="portfolio-cards" *ngIf="cards?.length">
+  <div
+    class="portfolio-card-row"
+    *ngFor="let card of cards; let i = index"
+    [ngClass]="card.imageSide === 'left' ? 'image-left' : 'image-right'"
+  >
+    <div class="portfolio-card-image">
+      <button
+        type="button"
+        class="portfolio-card-chev portfolio-card-chev--left"
+        *ngIf="(card.images?.length || 0) > 1"
+        (click)="showPrevImage(i)"
+        aria-label="Previous image"
+      >
+        ‹
+      </button>
+
+      <img
+        [src]="getCardImage(i, card)"
+        [alt]="card.title"
+      />
+
+      <button
+        type="button"
+        class="portfolio-card-chev portfolio-card-chev--right"
+        *ngIf="(card.images?.length || 0) > 1"
+        (click)="showNextImage(i)"
+        aria-label="Next image"
+      >
+        ›
+      </button>
+    </div>
+
+    <div class="portfolio-card-content">
+      <h2>{{ card.title }}</h2>
+      <p>
+        {{ card.details }}
+      </p>
+    </div>
+  </div>
+</section>
+</div>
